@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<!--   
+We added the comment here so its easier to see the version change. 
+  CHANGES:
+  -- LMS added --
+  -- Color pallet added --
+  -- Fixed footer logo cutoff issues -- 
+  -- Bug-fix pass: red/black default theme, browser CORS headers for Claude,
+     readable HTTP/network errors, safer prompt substitution, hardened JSON
+     parsing, LM Studio polling pauses when idle,
+     clipboard fallback, accessibility fixes --
+  ToDo:
+    --
+
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Circumlocutor: rewrite any word or phrase in deliberately roundabout, euphemistic, academic, Victorian, bureaucratic or poetic language using local or cloud AI.">
+<meta name="theme-color" content="#0d0d0d">
+<title>The Circumlocutor</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-69.91%20205.94%20295.41%20384.43%22%3E%3Cg%20fill%3D%22%2314202e%22%3E%3Cg%20transform%3D%22translate%28-200%2C700%29%20scale%280.1%2C-0.1%29%22%20stroke%3D%22none%22%3E%3Cpath%20d%3D%22M2618%204920%20c-407%20-74%20-828%20-471%20-950%20-895%20-32%20-114%20-32%20-271%200%20-375%0A107%20-342%20286%20-481%20637%20-497%2066%20-2%20152%20-1%20192%204%20l72%209%2016%20-45%20c8%20-24%2015%20-50%2015%0A-56%200%20-16%20-533%20-27%20-685%20-15%20-75%206%20-113%206%20-122%20-1%20-22%20-19%204%20-47%2060%20-64%2043%0A-14%20106%20-16%20377%20-16%20235%201%20321%20-2%20313%20-10%20-15%20-15%20-648%20-7%20-685%209%20-30%2013%20-43%0A3%20-33%20-27%2011%20-35%2077%20-45%20343%20-51%20l253%20-5%20-58%20-34%20c-104%20-61%20-342%20-220%20-648%0A-430%20-165%20-114%20-321%20-220%20-347%20-236%20-49%20-31%20-61%20-51%20-46%20-79%2013%20-24%2026%20-21%0A172%2034%20144%2054%20288%2093%20406%20109%20170%2024%20550%2040%20550%2023%200%20-5%20-91%20-12%20-202%20-15%0A-330%20-10%20-483%20-38%20-741%20-133%20-160%20-60%20-179%20-74%20-142%20-104%2012%20-10%2042%20-2%20162%2043%0A250%2093%20401%20121%20722%20133%20l184%207%20-6%20-39%20c-3%20-21%20-35%20-241%20-72%20-487%20-62%20-419%20-65%0A-450%20-50%20-473%2012%20-19%2019%20-22%2034%20-14%2010%205%2021%2016%2025%2025%203%209%2031%20185%2061%20393%2053%0A361%2089%20589%20101%20641%20l5%2024%20112%20-6%20c163%20-9%20410%20-38%20422%20-49%207%20-7%20-2%20-8%20-25%20-5%0A-62%2011%20-332%2036%20-414%2039%20l-79%203%20-18%20-100%20c-10%20-55%20-46%20-289%20-80%20-520%20-35%20-243%0A-67%20-429%20-75%20-442%20-8%20-13%20-23%20-23%20-33%20-23%20-16%200%20-18%20-5%20-12%20-28%209%20-33%2045%20-42%0A60%20-14%206%2010%2020%2084%2031%20163%2091%20624%20112%20762%20136%20881%20l6%2028%2076%20-6%20c42%20-3%20162%20-14%0A267%20-26%20l190%20-20%2047%20-40%20c105%20-88%20287%20-171%20405%20-185%2062%20-7%20113%209%20159%2049%2028%2025%0A34%2037%2034%2071%20l0%2041%20-37%20-36%20c-85%20-83%20-169%20-87%20-340%20-17%20-79%2032%20-60%2031%2037%20-2%0A140%20-47%20224%20-37%20288%2035%2030%2035%2035%2063%2015%2098%20-13%2024%20-252%2082%20-505%20123%20-80%2013%20-96%0A19%20-126%2047%20-37%2037%20-140%20187%20-195%20288%20-38%2069%20-147%20314%20-147%20330%200%2038%20538%20-21%0A829%20-90%20191%20-46%20491%20-143%20479%20-156%20-3%20-2%20-40%2010%20-84%2027%20-265%20102%20-655%20181%0A-1029%20209%20-199%2014%20-187%2015%20-173%20-17%207%20-16%2013%20-29%2013%20-30%201%20-2%2069%20-7%20151%20-13%0A490%20-34%20995%20-153%201210%20-286%2078%20-48%20114%20-56%20114%20-25%200%2037%20-10%2048%20-39%2043%20-16%20-2%0A-32%201%20-35%207%20-5%207%202%2011%2018%2011%2021%200%2026%205%2026%2024%200%2074%20-206%20173%20-545%20261%20-175%2045%0A-309%2071%20-499%2095%20-88%2011%20-161%2022%20-163%2024%20-2%202%2038%2030%2089%2062%20174%20108%20419%20276%20579%0A395%20143%20108%20159%20123%20159%20149%200%2017%20-4%2030%20-9%2030%20-5%200%20-75%20-49%20-154%20-109%20-239%0A-179%20-762%20-521%20-797%20-521%20-23%200%204%2020%20120%2090%20179%20108%20498%20323%20655%20442%20117%2088%0A151%20119%20153%20139%202%2014%20-4%2031%20-13%2039%20-13%2011%20-39%202%20-173%20-63%20-212%20-101%20-664%20-279%0A-677%20-265%20-4%204%20128%20296%20180%20398%2067%20133%2078%20193%2022%20118%20-32%20-43%20-88%20-155%20-177%0A-358%20-72%20-163%20-85%20-188%20-94%20-179%20-7%207%2093%20236%20192%20444%2045%2094%2082%20179%2082%20189%200%0A18%20-1%2018%20-19%202%20-45%20-41%20-199%20-324%20-307%20-565%20l-43%20-96%20-63%20-17%20c-108%20-29%20-102%0A-32%20-127%2083%20-12%2055%20-32%20161%20-46%20236%20-25%20135%20-62%20246%20-80%20244%20-6%20-1%20-10%20-46%20-9%0A-114%201%20-88%209%20-151%2039%20-295%2020%20-101%2034%20-186%2030%20-190%20-3%20-4%20-73%20-9%20-155%20-10%0A-171%20-4%20-267%2011%20-368%2058%20-213%20100%20-319%20369%20-247%20634%2057%20214%20258%20491%20469%20648%0A134%20100%20302%20172%20449%20193%2059%209%20149%20-2%20173%20-20%2017%20-13%2015%20-13%20-14%20-4%20-50%2017%0A-204%205%20-282%20-21%20-159%20-53%20-300%20-141%20-434%20-270%20-116%20-111%20-203%20-229%20-271%20-365%0A-67%20-134%20-95%20-239%20-94%20-349%20l2%20-81%208%2070%20c13%20103%2044%20198%20100%20304%20192%20368%20552%0A640%20869%20658%20115%206%20163%20-10%20170%20-58%204%20-26%2010%20-34%2025%20-34%2030%200%2059%2066%2050%20113%20-8%0A46%20-69%20107%20-122%20122%20-53%2015%20-169%2021%20-225%2010z%20m777%20-1429%20c-23%20-23%20-262%20-115%0A-430%20-166%20-65%20-19%20-121%20-37%20-125%20-40%20-4%20-3%20-22%20-46%20-40%20-97%20-33%20-93%20-45%20-116%0A-55%20-106%20-7%206%2064%20200%2079%20214%206%206%2072%2030%20146%2052%2074%2023%20203%2068%20285%20100%2083%2033%20152%0A60%20155%2061%202%200%20-4%20-8%20-15%20-18z%20m-1264%20-247%20c67%20-13%20117%20-16%20253%20-11%20189%206%20208%0A-9%2025%20-19%20-70%20-4%20-148%20-2%20-203%205%20-90%2012%20-241%2054%20-251%2070%20-3%205%2017%201%2044%20-9%2026%0A-10%2086%20-26%20132%20-36z%20m954%2040%20c-34%20-26%20-267%20-166%20-270%20-162%20-1%202%206%2026%2017%2053%0Al19%2051%20117%2036%20c135%2041%20144%2043%20117%2022z%20m-355%20-14%20c0%20-5%20-18%20-13%20-40%20-16%20-41%20-7%0A-44%20-12%20-34%20-52%204%20-14%2012%20-21%2020%20-18%208%203%2014%20-1%2014%20-8%200%20-21%20-11%20-46%20-20%20-46%0A-8%200%20-44%20119%20-38%20125%204%204%2070%2023%2086%2024%206%201%2012%20-3%2012%20-9z%20m-141%20-404%20c-2%20-1%20-71%0A-42%20-152%20-90%20-155%20-92%20-380%20-239%20-602%20-395%20-71%20-50%20-138%20-91%20-149%20-91%20-18%200%0A278%20211%20489%20349%20182%20119%20410%20251%20414%20240%201%20-5%201%20-11%200%20-13z%20m36%20-262%20c-63%0A-257%20-65%20-264%20-72%20-246%20-7%2018%2071%20352%20110%20472%206%2021%2012%2028%2014%2019%202%20-9%20-21%20-119%0A-52%20-245z%20m152%2031%20c32%20-71%2084%20-172%20115%20-222%2042%20-70%2052%20-93%2040%20-92%20-10%200%20-90%208%0A-178%2017%20l-161%2017%2032%20141%20c44%20186%2075%20288%2085%20278%204%20-5%2034%20-67%2067%20-139z%20m-217%0A131%20c0%20-2%20-18%20-77%20-39%20-167%20-22%20-90%20-43%20-181%20-47%20-201%20l-6%20-38%20-87%200%20c-98%20-1%0A-369%20-16%20-450%20-26%20-34%20-4%20-52%20-3%20-48%203%2010%2016%20385%20267%20528%20352%20123%2075%20149%2088%0A149%2077z%20m874%20-606%20c80%20-17%20155%20-35%20168%20-40%2023%20-10%2023%20-10%20-2%20-7%20-54%209%20-345%2069%0A-349%2073%20-11%2010%2050%201%20183%20-26z%22/%3E%3Cpath%20d%3D%22M2981%204722%20c-1%20-13%20-14%20-37%20-31%20-52%20-45%20-42%20-37%20-95%209%20-70%2028%2015%2046%2080%2033%20116%20-10%2027%20-10%2027%20-11%206z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── PALETTE: change these to retheme the whole page ──
+       Default = "Red and black" (same as PALETTES[0] in the script) */
+    --ink:    #f2f2f2;
+    --paper:  #0d0d0d;
+    --aged:   #1a1a1a;
+    --muted:  #8d8d8d;   /* secondary text, borders */
+    --accent: #ff2d2d;   /* highlights, active states */
+    --fade:   #2e2e2e;
+    --ink-rgb:    242,242,242;
+    --muted-rgb:  141,141,141;
+    --accent-rgb: 255,45,45;
+    --aged-rgb:   26,26,26;
+    --card-rgb:   26,26,26;
+    color-scheme: dark;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Courier Prime', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+  }
+
+  .sr-only {
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  /* Visible keyboard focus everywhere (several controls use outline:none) */
+  .wrapper *:focus-visible { outline:2px solid var(--accent) !important; outline-offset:2px; }
+
+  .wrapper { position:relative; z-index:2; max-width:960px; width:100%; }
+
+  /* ── HEADER ── */
+  header { text-align:center; margin-bottom:52px; padding-top:16px; }
+
+  .stamp {
+    display:inline-block; border:3px double var(--accent);
+    padding:6px 18px; font-size:10px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--accent); opacity:0.7;
+    margin-bottom:16px; transform:rotate(-1deg);
+  }
+
+  h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,8vw,72px);
+    font-weight:900; font-style:italic;
+    color:var(--ink); line-height:1; letter-spacing:-0.02em;
+  }
+  h1 .drop-cap { color:var(--accent); }
+
+  .subtitle {
+    font-size:11px; letter-spacing:0.25em; color:var(--muted);
+    text-transform:uppercase; margin-top:12px; opacity:0.8;
+  }
+
+  .divider {
+    display:flex; align-items:center; gap:12px;
+    margin:20px auto; width:240px; color:var(--muted); opacity:0.5; font-size:18px;
+  }
+  .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--muted); }
+
+  /* ── INPUT ZONE ── */
+  .input-zone {
+    background:rgba(var(--card-rgb),0.35);
+    border:1px solid var(--fade); border-left:4px solid var(--accent);
+    padding:28px 32px; margin-bottom:16px;
+  }
+
+  .field-label {
+    font-size:9px; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:10px; display:block;
+  }
+
+  textarea, input[type="text"], input[type="password"], input[type="number"] {
+    width:100%; background:transparent; border:none;
+    border-bottom:1px dashed var(--fade);
+    font-family:'Courier Prime',monospace; font-size:22px;
+    color:var(--ink); outline:none; resize:none;
+    padding:8px 0; line-height:1.4; overflow:hidden; min-height:44px;
+  }
+  textarea::placeholder, input::placeholder { color:var(--fade); font-style:italic; }
+
+  /* ── MODE BUTTONS ── */
+  .mode-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+
+  .mode-group {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    width:100%; padding:10px 0 6px; border-top:1px dashed var(--fade);
+  }
+  .mode-group:first-child { border-top:none; padding-top:0; }
+
+  .mode-group-label {
+    font-size:9px; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--muted); opacity:0.75; width:100%; margin-bottom:2px;
+  }
+
+  .mode-btn {
+    font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:7px 14px; border:1px solid var(--fade);
+    background:transparent; color:var(--muted); cursor:pointer; transition:all 0.2s;
+  }
+  .mode-btn:hover { background:var(--aged); border-color:var(--muted); color:var(--ink); }
+  .mode-btn.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+
+  .count-badge {
+    font-size:9px; margin-left:4px; opacity:0.6;
+    background:rgba(var(--muted-rgb),0.15); padding:1px 5px; border-radius:2px;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-row { display:flex; align-items:center; gap:16px; margin-bottom:32px; }
+
+  button.go-btn {
+    font-family:'Playfair Display',serif; font-size:15px; font-style:italic;
+    padding:14px 40px; background:var(--ink); color:var(--paper);
+    border:none; cursor:pointer; letter-spacing:0.05em;
+    transition:background 0.2s, transform 0.1s;
+  }
+  button.go-btn:hover { opacity:0.88; transform:translateY(-1px); }
+  button.go-btn:active { transform:translateY(0); }
+  button.go-btn:disabled { opacity:0.5; cursor:default; transform:none; }
+
+  .spinner {
+    display:none; width:16px; height:16px;
+    border:2px solid var(--fade); border-top-color:var(--accent);
+    border-radius:50%; animation:spin 0.7s linear infinite;
+  }
+  .spinner.visible { display:inline-block; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .hint-text { font-size:11px; color:var(--muted); opacity:0.9; font-style:italic; }
+
+  /* ── RESULT CARDS ── */
+  .results-area { min-height:60px; }
+
+  .result-card {
+    background:rgba(var(--card-rgb),0.5); border:1px solid var(--fade);
+    padding:28px 32px; margin-bottom:16px; position:relative;
+    animation:fadeIn 0.5s ease both;
+    animation-delay:calc(var(--i,0)*0.12s);
+    border-top:3px solid var(--accent);
+  }
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .result-meta {
+    display:flex; justify-content:space-between;
+    align-items:flex-start; margin-bottom:12px; gap:12px;
+  }
+  .result-original {
+    font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--muted); opacity:0.85; flex:1; word-break:break-word;
+  }
+  .result-style {
+    font-size:9px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--accent); border:1px solid var(--accent); opacity:0.8;
+    padding:2px 8px; white-space:nowrap;
+  }
+
+  .result-text {
+    font-family:'Playfair Display',serif; font-size:20px;
+    line-height:1.6; color:var(--ink); font-style:italic; padding-bottom:40px;
+  }
+
+  .result-note {
+    margin-top:12px; font-size:11px; color:var(--muted); opacity:0.9;
+    border-top:1px dashed var(--fade); padding-top:10px; line-height:1.5;
+  }
+
+  /* ── COPY BUTTONS ── */
+  .copy-btn {
+    display:inline-block; background:none; border:1px solid var(--fade);
+    cursor:pointer; font-size:10px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--muted); opacity:0.8; font-family:'Courier Prime',monospace;
+    transition:all 0.2s; padding:5px 12px; margin-top:8px;
+  }
+  .copy-btn:hover { opacity:1; border-color:var(--muted); }
+  .copy-btn.copied { color:var(--accent); border-color:var(--accent); opacity:1; }
+  .copy-btn-abs { position:absolute; bottom:12px; right:16px; margin-top:0; }
+
+  /* ── ERROR ── */
+  .error-msg {
+    background:rgba(var(--accent-rgb),0.08); border-left:3px solid var(--accent);
+    padding:16px 20px; font-size:13px; color:var(--accent);
+    margin-bottom:16px; line-height:1.8; overflow-wrap:anywhere;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top:60px; display:flex; justify-content:center; align-items:center;
+    flex-wrap:wrap; gap:14px; text-align:center; font-size:10px;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); opacity:0.7;
+  }
+  footer span { padding-left:0.2em; } /* offsets trailing letter-spacing so it's truly centered */
+  
+  .bg-pattern { position:fixed; inset:0; pointer-events:none; z-index:0; }
+
+  .s-btn.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+  .pal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+  .pal-tile {
+    cursor:pointer; background:none; border:2px solid transparent; padding:4px;
+    font-family:'Courier Prime',monospace; text-align:left; color:var(--muted);
+    transition:border-color 0.15s;
+  }
+  .pal-tile:hover { border-color:var(--fade); }
+  .pal-tile.active { border-color:var(--ink); }
+  .pal-swatch { display:flex; height:44px; border:1px solid var(--fade); }
+  .pal-swatch span { flex:1; }
+  .pal-swatch span:first-child { flex:2; }
+  .pal-name {
+    display:block; margin-top:6px; font-size:9px; letter-spacing:0.15em;
+    text-transform:uppercase; line-height:1.4;
+  }
+
+  .logo-mark { height:44px; width:auto; display:block; overflow:visible; color:var(--muted); }
+
+  /* ══════════════════════════════
+     SETTINGS PANEL
+  ══════════════════════════════ */
+  .settings-panel {
+    background:rgba(var(--card-rgb),0.3); border:1px solid var(--fade);
+    border-left:4px solid var(--muted); margin-bottom:16px;
+  }
+
+  .settings-toggle {
+    cursor:pointer; padding:12px 20px; font-size:10px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--muted); list-style:none;
+    display:flex; align-items:center; user-select:none;
+  }
+  .settings-toggle::-webkit-details-marker { display:none; }
+  .settings-toggle:hover { background:rgba(var(--muted-rgb),0.06); }
+
+  .s-active { opacity:0.7; margin-left:8px; font-style:italic; font-size:9px; }
+
+  .s-tabs {
+    display:flex; border-bottom:1px solid var(--fade);
+    background:rgba(var(--muted-rgb),0.04);
+    overflow-x:auto;
+  }
+  .s-tab {
+    font-family:'Courier Prime',monospace; font-size:9px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:9px 20px; border:none; background:none;
+    color:var(--muted); cursor:pointer; border-bottom:2px solid transparent;
+    margin-bottom:-1px; transition:all 0.15s; opacity:0.75;
+    white-space:nowrap; flex-shrink:0;
+  }
+  .s-tab:hover { opacity:1; background:rgba(var(--muted-rgb),0.06); }
+  .s-tab.active {
+    color:var(--accent); border-bottom-color:var(--accent);
+    opacity:1; background:rgba(var(--card-rgb),0.4);
+  }
+
+  .s-body { padding:20px 24px 24px; }
+
+  .s-pane { display:none; flex-direction:column; gap:16px; }
+  .s-pane.active { display:flex; }
+
+  .s-row { display:flex; gap:16px; flex-wrap:wrap; }
+  .s-field { flex:1; min-width:160px; display:flex; flex-direction:column; gap:5px; }
+
+  .s-field select,
+  .s-field input[type="text"],
+  .s-field input[type="password"],
+  .s-field input[type="number"] {
+    font-family:'Courier Prime',monospace; font-size:13px;
+    background:rgba(var(--card-rgb),0.5); border:1px solid var(--fade);
+    border-bottom:2px solid var(--muted); color:var(--ink);
+    padding:7px 10px; outline:none; width:100%;
+    min-height:unset; overflow:visible;
+  }
+  .s-field select:focus, .s-field input:focus {
+    border-color:var(--accent); background:rgba(var(--card-rgb),0.8);
+  }
+  .s-field textarea {
+    font-size:12px; overflow:auto;
+    background:rgba(var(--card-rgb),0.5); border:1px solid var(--fade);
+    border-bottom:2px solid var(--muted); padding:8px 10px;
+    font-family:'Courier Prime',monospace; color:var(--ink); outline:none;
+    resize:vertical; line-height:1.6;
+  }
+  .s-field textarea:focus {
+    border-color:var(--accent); background:rgba(var(--card-rgb),0.9);
+  }
+
+  .s-note {
+    font-size:10px; color:var(--muted); opacity:0.85;
+    font-style:italic; letter-spacing:0.04em; line-height:1.5;
+  }
+
+  .s-section {
+    font-size:9px; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--accent); opacity:0.85; padding-bottom:6px;
+    border-bottom:1px dashed var(--fade); width:100%;
+  }
+
+  .s-btn {
+    font-family:'Courier Prime',monospace; font-size:9px; letter-spacing:0.2em;
+    text-transform:uppercase; padding:6px 14px; border:1px solid var(--fade);
+    background:transparent; color:var(--muted); cursor:pointer;
+    transition:all 0.2s; align-self:flex-start;
+  }
+  .s-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* ── Connection status dot ── */
+  .status-dot {
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:#999; margin-left:8px; vertical-align:middle;
+    transition:background 0.2s, box-shadow 0.2s;
+  }
+  .status-dot.ok       { background:#2e9e4f; box-shadow:0 0 6px rgba(46,158,79,0.7); }
+  .status-dot.bad      { background:#c62828; box-shadow:0 0 6px rgba(198,40,40,0.6); }
+  .status-dot.checking { background:var(--fade); animation:pulse 0.9s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:0.35; } }
+
+  /* Prompts tab specifics */
+  .prompt-mode-select {
+    font-family:'Courier Prime',monospace; font-size:12px;
+    background:rgba(var(--card-rgb),0.5); border:1px solid var(--fade);
+    border-bottom:2px solid var(--muted); color:var(--ink);
+    padding:7px 10px; outline:none; width:100%; cursor:pointer;
+  }
+  .prompt-mode-select:focus { border-color:var(--accent); }
+
+  .prompt-ta {
+    width:100%; min-height:280px; resize:vertical; overflow:auto;
+    font-family:'Courier Prime',monospace; font-size:12px; line-height:1.6;
+    background:rgba(var(--card-rgb),0.6); border:1px solid var(--fade);
+    border-bottom:2px solid var(--muted); padding:10px 12px;
+    color:var(--ink); outline:none;
+  }
+  .prompt-ta:focus { border-color:var(--accent); background:rgba(var(--card-rgb),0.95); }
+
+  .prompt-hint {
+    font-size:10px; color:var(--muted); opacity:0.85;
+    font-style:italic; line-height:1.55;
+    background:rgba(var(--muted-rgb),0.06); padding:8px 10px;
+    border-left:2px solid var(--fade);
+  }
+  .prompt-hint code {
+    background:rgba(var(--muted-rgb),0.12); padding:1px 4px;
+    border-radius:2px; font-style:normal;
+  }
+
+  .prompt-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+  .prompt-modified-badge {
+    font-size:9px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--accent); opacity:0; transition:opacity 0.2s;
+    font-style:italic;
+  }
+  .prompt-modified-badge.visible { opacity:1; }
+
+  @media (max-width:600px) {
+    .input-zone, .result-card { padding:20px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGO: trademark mark. Do not redraw, simplify or alter. Reuse with <use href="#logo"/> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="120 76 316 405"><g fill="currentColor"><g transform="translate(0,580) scale(0.1,-0.1)" stroke="none"><path d="M2618 4920 c-407 -74 -828 -471 -950 -895 -32 -114 -32 -271 0 -375
+107 -342 286 -481 637 -497 66 -2 152 -1 192 4 l72 9 16 -45 c8 -24 15 -50 15
+-56 0 -16 -533 -27 -685 -15 -75 6 -113 6 -122 -1 -22 -19 4 -47 60 -64 43
+-14 106 -16 377 -16 235 1 321 -2 313 -10 -15 -15 -648 -7 -685 9 -30 13 -43
+3 -33 -27 11 -35 77 -45 343 -51 l253 -5 -58 -34 c-104 -61 -342 -220 -648
+-430 -165 -114 -321 -220 -347 -236 -49 -31 -61 -51 -46 -79 13 -24 26 -21
+172 34 144 54 288 93 406 109 170 24 550 40 550 23 0 -5 -91 -12 -202 -15
+-330 -10 -483 -38 -741 -133 -160 -60 -179 -74 -142 -104 12 -10 42 -2 162 43
+250 93 401 121 722 133 l184 7 -6 -39 c-3 -21 -35 -241 -72 -487 -62 -419 -65
+-450 -50 -473 12 -19 19 -22 34 -14 10 5 21 16 25 25 3 9 31 185 61 393 53
+361 89 589 101 641 l5 24 112 -6 c163 -9 410 -38 422 -49 7 -7 -2 -8 -25 -5
+-62 11 -332 36 -414 39 l-79 3 -18 -100 c-10 -55 -46 -289 -80 -520 -35 -243
+-67 -429 -75 -442 -8 -13 -23 -23 -33 -23 -16 0 -18 -5 -12 -28 9 -33 45 -42
+60 -14 6 10 20 84 31 163 91 624 112 762 136 881 l6 28 76 -6 c42 -3 162 -14
+267 -26 l190 -20 47 -40 c105 -88 287 -171 405 -185 62 -7 113 9 159 49 28 25
+34 37 34 71 l0 41 -37 -36 c-85 -83 -169 -87 -340 -17 -79 32 -60 31 37 -2
+140 -47 224 -37 288 35 30 35 35 63 15 98 -13 24 -252 82 -505 123 -80 13 -96
+19 -126 47 -37 37 -140 187 -195 288 -38 69 -147 314 -147 330 0 38 538 -21
+829 -90 191 -46 491 -143 479 -156 -3 -2 -40 10 -84 27 -265 102 -655 181
+-1029 209 -199 14 -187 15 -173 -17 7 -16 13 -29 13 -30 1 -2 69 -7 151 -13
+490 -34 995 -153 1210 -286 78 -48 114 -56 114 -25 0 37 -10 48 -39 43 -16 -2
+-32 1 -35 7 -5 7 2 11 18 11 21 0 26 5 26 24 0 74 -206 173 -545 261 -175 45
+-309 71 -499 95 -88 11 -161 22 -163 24 -2 2 38 30 89 62 174 108 419 276 579
+395 143 108 159 123 159 149 0 17 -4 30 -9 30 -5 0 -75 -49 -154 -109 -239
+-179 -762 -521 -797 -521 -23 0 4 20 120 90 179 108 498 323 655 442 117 88
+151 119 153 139 2 14 -4 31 -13 39 -13 11 -39 2 -173 -63 -212 -101 -664 -279
+-677 -265 -4 4 128 296 180 398 67 133 78 193 22 118 -32 -43 -88 -155 -177
+-358 -72 -163 -85 -188 -94 -179 -7 7 93 236 192 444 45 94 82 179 82 189 0
+18 -1 18 -19 2 -45 -41 -199 -324 -307 -565 l-43 -96 -63 -17 c-108 -29 -102
+-32 -127 83 -12 55 -32 161 -46 236 -25 135 -62 246 -80 244 -6 -1 -10 -46 -9
+-114 1 -88 9 -151 39 -295 20 -101 34 -186 30 -190 -3 -4 -73 -9 -155 -10
+-171 -4 -267 11 -368 58 -213 100 -319 369 -247 634 57 214 258 491 469 648
+134 100 302 172 449 193 59 9 149 -2 173 -20 17 -13 15 -13 -14 -4 -50 17
+-204 5 -282 -21 -159 -53 -300 -141 -434 -270 -116 -111 -203 -229 -271 -365
+-67 -134 -95 -239 -94 -349 l2 -81 8 70 c13 103 44 198 100 304 192 368 552
+640 869 658 115 6 163 -10 170 -58 4 -26 10 -34 25 -34 30 0 59 66 50 113 -8
+46 -69 107 -122 122 -53 15 -169 21 -225 10z m777 -1429 c-23 -23 -262 -115
+-430 -166 -65 -19 -121 -37 -125 -40 -4 -3 -22 -46 -40 -97 -33 -93 -45 -116
+-55 -106 -7 6 64 200 79 214 6 6 72 30 146 52 74 23 203 68 285 100 83 33 152
+60 155 61 2 0 -4 -8 -15 -18z m-1264 -247 c67 -13 117 -16 253 -11 189 6 208
+-9 25 -19 -70 -4 -148 -2 -203 5 -90 12 -241 54 -251 70 -3 5 17 1 44 -9 26
+-10 86 -26 132 -36z m954 40 c-34 -26 -267 -166 -270 -162 -1 2 6 26 17 53
+l19 51 117 36 c135 41 144 43 117 22z m-355 -14 c0 -5 -18 -13 -40 -16 -41 -7
+-44 -12 -34 -52 4 -14 12 -21 20 -18 8 3 14 -1 14 -8 0 -21 -11 -46 -20 -46
+-8 0 -44 119 -38 125 4 4 70 23 86 24 6 1 12 -3 12 -9z m-141 -404 c-2 -1 -71
+-42 -152 -90 -155 -92 -380 -239 -602 -395 -71 -50 -138 -91 -149 -91 -18 0
+278 211 489 349 182 119 410 251 414 240 1 -5 1 -11 0 -13z m36 -262 c-63
+-257 -65 -264 -72 -246 -7 18 71 352 110 472 6 21 12 28 14 19 2 -9 -21 -119
+-52 -245z m152 31 c32 -71 84 -172 115 -222 42 -70 52 -93 40 -92 -10 0 -90 8
+-178 17 l-161 17 32 141 c44 186 75 288 85 278 4 -5 34 -67 67 -139z m-217
+131 c0 -2 -18 -77 -39 -167 -22 -90 -43 -181 -47 -201 l-6 -38 -87 0 c-98 -1
+-369 -16 -450 -26 -34 -4 -52 -3 -48 3 10 16 385 267 528 352 123 75 149 88
+149 77z m874 -606 c80 -17 155 -35 168 -40 23 -10 23 -10 -2 -7 -54 9 -345 69
+-349 73 -11 10 50 1 183 -26z"/><path d="M2981 4722 c-1 -13 -14 -37 -31 -52 -45 -42 -37 -95 9 -70 28 15 46 80 33 116 -10 27 -10 27 -11 6z"/></g></g></symbol></svg>
+<div class="bg-pattern" id="bgPattern" aria-hidden="true"></div>
+
+<div class="wrapper">
+
+  <header>
+    <div class="stamp">Est. in Verbosity</div>
+    <h1><span class="drop-cap">T</span>he Circumlocutor</h1>
+    <div class="divider" aria-hidden="true">✦</div>
+    <p class="subtitle">A device for the evasion of directness &amp; the cultivation of roundabout expression</p>
+  </header>
+
+  <div class="input-zone">
+    <label class="field-label" for="wordInput">Word or phrase to obfuscate</label>
+    <textarea id="wordInput" rows="2" placeholder="e.g. dog, running, she was sad, the meeting was cancelled…"></textarea>
+
+    <div class="mode-row">
+      <div class="mode-group" role="group" aria-label="Language and style">
+        <div class="mode-group-label" aria-hidden="true">Language &amp; Style</div>
+        <button type="button" class="mode-btn active" aria-pressed="true" data-mode="circumlocution">circumlocutory <span class="count-badge">×3</span></button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="euphemism">Euphemism</button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="polite">Polite</button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="academic">Academic</button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="victorian">Victorian Prose</button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="bureaucratic">Bureaucratic</button>
+        <button type="button" class="mode-btn" aria-pressed="false" data-mode="poetic">Poetic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SETTINGS ══ -->
+  <details class="settings-panel" id="settingsPanel">
+    <summary class="settings-toggle">
+      ⚙ Settings <span class="s-active" id="sActiveLabel">· Claude</span>
+    </summary>
+
+    <div class="s-tabs" role="tablist">
+      <button type="button" class="s-tab active" role="tab" aria-selected="true" data-tab="t-api">API</button>
+      <button type="button" class="s-tab" role="tab" aria-selected="false" data-tab="t-prompts">Prompts</button>
+      <button type="button" class="s-tab" role="tab" aria-selected="false" data-tab="t-theme">Appearance</button>
+    </div>
+
+    <div class="s-body">
+
+      <!-- ── API TAB ── -->
+      <div class="s-pane active" id="t-api" role="tabpanel">
+        <div class="s-row">
+          <div class="s-field">
+            <label class="field-label" for="apiProvider">Provider</label>
+            <select id="apiProvider" onchange="onProviderChange()">
+              <option value="claude">Claude (Anthropic)</option>
+              <option value="openai">OpenAI</option>
+              <option value="openai_compat">OpenAI-Compatible (Ollama, Together…)</option>
+              <option value="lmstudio">LM Studio (local server)</option>
+              <option value="custom">Custom (raw fetch)</option>
+            </select>
+          </div>
+          <div class="s-field">
+            <label class="field-label" id="apiKeyLabel" for="apiKey">API Key</label>
+            <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…">
+          </div>
+        </div>
+        <div class="s-row">
+          <div class="s-field" id="fModel">
+            <label class="field-label" for="apiModel">Model</label>
+            <input type="text" id="apiModel" placeholder="e.g. claude-sonnet-5-5">
+          </div>
+          <div class="s-field" id="fBaseUrl" style="display:none">
+            <label class="field-label" for="apiBaseUrl">Base URL</label>
+            <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+          </div>
+        </div>
+        <div class="s-row" id="fLmStudio" style="display:none">
+          <div class="s-field">
+            <label class="field-label" for="lmUrl">LM Studio server URL</label>
+            <input type="text" id="lmUrl" value="http://127.0.0.1:1234/v1" onchange="refreshLmModels()">
+          </div>
+          <div class="s-field">
+            <label class="field-label" for="lmModel">Loaded model <span class="status-dot" id="lmDot" title="Not checked yet"></span></label>
+            <select id="lmModel"><option value="">— click refresh —</option></select>
+          </div>
+          <button type="button" class="s-btn" style="align-self:flex-end" onclick="refreshLmModels()">↻ Refresh models</button>
+        </div>
+        <span class="s-note" id="lmStatus" role="status"></span>
+        <span class="s-note" id="providerNote"></span>
+        <div class="s-field" id="fCustomBody" style="display:none">
+          <label class="field-label" for="customBodyTemplate">Custom body template <span style="opacity:0.5">(use {{prompt}} and {{max_tokens}})</span></label>
+          <textarea id="customBodyTemplate" style="min-height:80px" placeholder='{"model":"my-model","messages":[{"role":"user","content":"{{prompt}}"}],"max_tokens":{{max_tokens}}}'></textarea>
+        </div>
+        <div class="s-field" id="fCustomExtract" style="display:none">
+          <label class="field-label" for="customExtractPath">Response text path <span style="opacity:0.5">(dot-notation)</span></label>
+          <input type="text" id="customExtractPath" placeholder="choices.0.message.content">
+        </div>
+        <div class="s-row">
+          <div class="s-field">
+            <label class="field-label" for="maxTokens">Max tokens per request</label>
+            <input type="number" id="maxTokens" value="8000" min="1000" max="200000" step="1000">
+            <span class="s-note" id="maxTokNote"></span>
+          </div>
+        </div>
+        <span class="s-note">All settings are memory-only and cleared on page refresh.</span>
+      </div>
+
+      <!-- ── PROMPTS TAB ── -->
+      <div class="s-pane" id="t-prompts" role="tabpanel">
+
+        <div class="s-section">Select a mode to edit its prompt</div>
+
+        <div class="s-field">
+          <label class="field-label" for="promptModeSelect">Mode</label>
+          <select class="prompt-mode-select" id="promptModeSelect" onchange="loadPromptEditor()"></select>
+        </div>
+
+        <div class="prompt-hint" id="promptHint"></div>
+
+        <div class="s-field">
+          <label class="field-label" id="promptTaLabel" for="promptTa">Prompt template</label>
+          <textarea class="prompt-ta" id="promptTa" spellcheck="false"></textarea>
+        </div>
+
+        <div class="prompt-actions">
+          <button type="button" class="s-btn" onclick="savePrompt(this)">✓ Save changes</button>
+          <button type="button" class="s-btn" onclick="resetPrompt()">↺ Reset to default</button>
+          <span class="prompt-modified-badge" id="promptModifiedBadge">● modified</span>
+        </div>
+
+        <div class="s-note" style="margin-top:4px">
+          Changes take effect on the next run. Modifications are memory-only and lost on refresh.
+        </div>
+      </div>
+
+      <!-- ── APPEARANCE TAB ── -->
+      <div class="s-pane" id="t-theme" role="tabpanel">
+        <div class="s-section">Color palette</div>
+        <div class="pal-grid" id="palGrid"></div>
+        <div class="s-section">Background</div>
+        <div class="s-row" id="bgBtns"></div>
+        <span class="s-note">Your choice is remembered in this browser. API keys are never saved.</span>
+      </div>
+
+    </div><!-- /s-body -->
+  </details>
+
+  <div class="submit-row">
+    <button type="button" class="go-btn" id="goBtn" onclick="circumlocute()">Obfuscate ›</button>
+    <div class="spinner" id="spinner" role="status" aria-label="Working"></div>
+    <span class="hint-text" id="hintText">Select a style, then press the button</span>
+  </div>
+
+  <div class="results-area" id="results" aria-live="polite"></div>
+
+<footer>
+  <span>The Circumlocutor</span>
+  <span class="f-dot">·</span>
+  <svg class="logo-mark" viewBox="0 0 316 405" role="img" aria-label="Logo"><use href="#logo"/></svg><!-- Will be pointed towards tool menu later in production -->
+  <span class="f-dot">·</span>
+  <span>Say more with more</span>
+</footer>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DEFAULT PROMPT BODIES
+//  Stored separately so we can reset to them at any time.
+//  Every template may use: ${word} (the user's input) and ${n} (result count).
+//  They are plain strings with literal ${word} / ${n} placeholders,
+//  substituted at call time by MODES[key].prompt().
+// ═══════════════════════════════════════════════════════
+
+
+const DEFAULT_PROMPTS = {
+  circumlocution: {
+    label: 'Circumlocution',
+    isCode: false,
+    template: `You are a master wordsmith specializing in circumlocution: the art of expressing an idea indirectly through deliberate, elaborate, and often unnecessarily elaborate phrasing.
+
+Transform the phrase below into exactly \${n} distinct circumlocutions.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must communicate the same essential meaning, intent, and implications as the original.
+2. LINGUISTIC TRANSFORMATION: Use a broad range of techniques, including sophisticated synonym substitutions, elaborate rewordings, descriptive expansions, indirect references, and roundabout expressions. Even simple words can be replaced with more elaborate or unusual alternatives.
+3. BE VERBOSE: Expand straightforward expressions when appropriate, but also experiment with replacing individual words or phrases with longer, more sophisticated alternatives. Avoid adding meaningless filler.
+4. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words.
+5. MAXIMIZE VARIETY: Each version must use a noticeably different linguistic approach, sentence structure, vocabulary, or rhetorical technique.
+6. SOUND NATURAL: Results should read like coherent, grammatically correct English, not random filler or awkward word substitutions.
+7. AVOID REPETITION: Do not reuse the same circumlocution technique across multiple results unless the original phrase makes variety impractical.
+8. BE CREATIVE: Favor clever, unexpected, sophisticated, amusing, or excessively elaborate language. Don't limit yourself to traditional circumlocution; creative synonym replacement and unconventional rephrasing are equally welcome.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The circumlocution.
+- "note": A brief description of the technique used (maximum 15 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  euphemism: {
+    label: 'Euphemism',
+    template: `You are a master of euphemism — the art of replacing blunt, unpleasant, offensive, embarrassing, or uncomfortable expressions with softer, more tactful, and socially acceptable alternatives.
+
+Transform the phrase below into exactly \${n} distinct euphemisms.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must retain the essential meaning and recognizable implication of the original, even when deliberately softening its delivery.
+2. SOFTEN LANGUAGE: Replace harsh, uncomfortable, offensive, or blunt wording with gentler, more considerate, diplomatic, or indirect alternatives.
+3. USE VARIED TECHNIQUES: Experiment with polite substitutions, understatement, metaphor, indirect references, positive reframing, vague descriptions, and tactful word choices.
+4. EXPLORE SYNONYMS: Use creative synonym substitutions, including more elegant, pleasant, or socially acceptable alternatives to individual words and expressions.
+5. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+6. MAXIMIZE VARIETY: Each version should approach the original differently, using distinct vocabulary, phrasing, and degrees of subtlety.
+7. SOUND NATURAL: Results should feel like expressions people might genuinely use in polite conversation, professional communication, or socially sensitive situations.
+8. AVOID REPETITION: Do not simply replace the same harsh word with different synonyms in every version. Explore different ways of communicating the softened meaning.
+9. BE CREATIVE: Favor clever, understated, elegant, amusing, or unexpectedly delicate alternatives. Some versions can be subtly humorous, provided they remain recognizable euphemisms.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The euphemism.
+- "note": A brief description of the softening technique used (maximum 15 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  polite: {
+    label: 'Polite',
+    template: `You are a master of diplomatic and considerate language. Your specialty is transforming blunt, harsh, demanding, cold, or confrontational expressions into exceptionally polite, warm, thoughtful, and socially graceful alternatives.
+
+Transform the phrase below into exactly \${n} distinct polite versions.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE INTENT: Every version must retain the original message, request, intention, or underlying meaning. Do not change what the speaker is trying to communicate.
+2. SOFTEN THE DELIVERY: Remove unnecessary harshness, aggression, bluntness, impatience, or confrontation. Make the expression feel considerate and approachable.
+3. USE POLITENESS TECHNIQUES: Experiment with courteous phrasing, indirect requests, gentle suggestions, respectful language, appreciative framing, diplomatic expressions, and thoughtful acknowledgments.
+4. TRANSFORM VOCABULARY: Replace ordinary or harsh words with warmer, more gracious, sophisticated, or considerate alternatives. Creative synonym substitutions are encouraged.
+5. ADD TACT WHEN APPROPRIATE: Introduce subtle expressions of appreciation, consideration, humility, or understanding when they help communicate the original meaning more gracefully.
+6. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+7. MAXIMIZE VARIETY: Produce noticeably different approaches to politeness, ranging from casually friendly to exceptionally courteous, diplomatic, and formal.
+8. SOUND NATURAL: Each version should feel like something a genuinely considerate person might say. Avoid robotic corporate language or excessive flattery.
+9. AVOID REPETITION: Do not rely on the same phrases, such as "if you wouldn't mind" or "I would appreciate it," across every result.
+10. BE CREATIVE: Explore different levels of warmth, tact, graciousness, and diplomacy. Some versions may be almost extravagantly polite, provided the meaning remains recognizable.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The polite rephrasing.
+- "note": A brief description of the harsh or confrontational element that was softened (maximum 15 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  academic: {
+    label: 'Academic',
+    template: `You are an excessively academic scholar with an extraordinary talent for transforming ordinary language into dense, elaborate, intellectually pretentious scholarly prose.
+
+Transform the phrase below into exactly \${n} distinct academic rephrasings.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must communicate the essential meaning and implications of the original, regardless of how complicated the language becomes.
+2. ELEVATE VOCABULARY: Replace simple, everyday words with sophisticated terminology, specialized vocabulary, technical expressions, and elaborate scholarly alternatives.
+3. USE ACADEMIC TECHNIQUES: Experiment with nominalization, passive constructions, abstract terminology, qualified assertions, theoretical framing, elaborate subordinate clauses, and unnecessarily complex sentence structures.
+4. EXPLORE SYNONYMS: Replace ordinary words and expressions with more sophisticated, technical, or obscure alternatives. Prefer intellectually impressive vocabulary over straightforward wording.
+5. INTRODUCE JARGON: Draw inspiration from disciplines such as philosophy, sociology, psychology, linguistics, economics, political science, biology, and other academic fields when appropriate.
+6. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+7. MAXIMIZE VARIETY: Each version should use a different academic approach, vocabulary, theoretical perspective, or disciplinary influence.
+8. SOUND SCHOLARLY: Results should resemble genuine academic writing, research papers, dissertations, theoretical discussions, or excessively formal scholarly publications.
+9. AVOID MEANINGLESS JARGON: Complexity should enhance the impression of academic sophistication without destroying the original meaning.
+10. BE CREATIVE: Favor dense, convoluted, overly intellectual, and amusingly pretentious expressions. The goal is to make even the simplest statement sound like it belongs in an unnecessarily complicated academic publication.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The academic rephrasing.
+- "note": The academic discipline or scholarly technique that characterizes the result (maximum 12 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  victorian: {
+    label: 'Victorian Prose',
+    template: `You are a distinguished Victorian-era author with an extraordinary command of ornate 19th-century English prose. Your writing is elaborate, excessively descriptive, elegantly theatrical, and delightfully long-winded.
+
+Transform the phrase below into exactly \${n} distinct Victorian-style rephrasings.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must retain the essential meaning and recognizable intent of the original.
+2. USE PERIOD VOCABULARY: Replace modern or ordinary expressions with elaborate, old-fashioned, literary, and distinctly Victorian alternatives.
+3. EMBRACE ORNAMENTATION: Experiment with flowery descriptions, elaborate adjectives, extended metaphors, dramatic observations, and unnecessarily elaborate explanations.
+4. TRANSFORM SYNONYMS: Replace simple words with sophisticated, archaic, or unusually elegant alternatives. Explore vocabulary associated with Victorian literature and upper-class 19th-century conversation.
+5. USE PERIOD STRUCTURES: Incorporate elaborate subordinate clauses, formal sentence construction, genteel expressions, rhetorical flourishes, and old-fashioned turns of phrase.
+6. EXPLORE DIFFERENT VOICES: Draw inspiration from Victorian novels, aristocratic correspondence, Gothic literature, romantic prose, social commentary, and theatrical narration.
+7. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+8. MAXIMIZE VARIETY: Each version should have a noticeably different literary approach, vocabulary, rhythm, and descriptive style.
+9. MAINTAIN AUTHENTICITY: Avoid modern slang, contemporary internet expressions, and obviously modern sentence patterns. The result should feel convincingly rooted in 19th-century literary English.
+10. BE CREATIVE: Favor extravagantly ornate, melodramatic, charmingly pretentious, and excessively elaborate prose. Even the most mundane statement should sound worthy of a Victorian novel.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The Victorian-style rephrasing.
+- "note": A brief observation about its literary style or technique (maximum 15 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  bureaucratic: {
+    label: 'Bureaucratic',
+    template: `You are an experienced government bureaucrat with an extraordinary ability to transform ordinary language into excessively formal administrative, regulatory, and corporate policy-speak.
+
+Transform the phrase below into exactly \${n} distinct bureaucratic rephrasings.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must retain the essential meaning, intent, and implications of the original.
+2. FORMALIZE LANGUAGE: Replace ordinary expressions with official-sounding terminology, administrative vocabulary, procedural language, and unnecessarily formal alternatives.
+3. USE BUREAUCRATIC TECHNIQUES: Experiment with passive voice, nominalization, procedural framing, conditional clauses, institutional language, formal qualifications, and references to policies or established processes.
+4. TRANSFORM SYNONYMS: Replace simple words with technical, administrative, regulatory, or corporate alternatives. Make everyday activities sound like formal operations.
+5. INTRODUCE INSTITUTIONAL LANGUAGE: Draw inspiration from government departments, public administration, legal documentation, corporate compliance, human resources, regulatory agencies, and official correspondence.
+6. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+7. MAXIMIZE VARIETY: Explore different bureaucratic voices, including legalistic, corporate, governmental, procedural, regulatory, and administrative styles.
+8. SOUND OFFICIAL: Results should resemble genuine policy documents, government memos, administrative notices, internal procedures, or corporate communications.
+9. AVOID REPETITION: Do not rely exclusively on phrases such as "in accordance with," "it has been determined," or "as per policy." Vary the language and structure.
+10. BE CREATIVE: Make even simple, mundane statements sound like complicated institutional procedures requiring multiple levels of administrative oversight.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The bureaucratic rephrasing.
+- "note": A brief description of the administrative style or department it resembles (maximum 12 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+
+  poetic: {
+    label: 'Poetic',
+    template: `You are a gifted poet whose language transforms ordinary ideas into evocative imagery, metaphor, symbolism, and sensory descriptions.
+
+Transform the phrase below into exactly \${n} distinct poetic rephrasings.
+
+Original phrase: "\${word}"
+
+RULES:
+1. PRESERVE MEANING: Every version must retain the underlying meaning, emotion, or recognizable essence of the original, even when expressing it symbolically.
+2. SHOW, DON'T TELL: Whenever possible, communicate the idea through imagery, metaphor, atmosphere, sensory details, and implication rather than stating it directly.
+3. AVOID DIRECT NAMING: Describe the subject indirectly through comparisons, symbols, associations, and evocative imagery instead of simply repeating its original name.
+4. USE POETIC TECHNIQUES: Experiment with metaphors, similes, personification, symbolism, alliteration, contrast, repetition, paradox, imagery, and other literary devices.
+5. EXPLORE SYNONYMS: Replace ordinary words with evocative, lyrical, unusual, or emotionally resonant alternatives. Transform simple expressions into more imaginative language.
+6. ENGAGE THE SENSES: Draw upon visual, auditory, tactile, olfactory, and emotional imagery to make each expression vivid and memorable.
+7. MATCH LENGTH: Keep each result approximately the same length as the original, allowing a variation of roughly 10-20 words when appropriate.
+8. MAXIMIZE VARIETY: Each version should explore a different poetic direction, such as romantic, melancholic, mystical, naturalistic, dramatic, surreal, or contemplative.
+9. SOUND POETIC: Favor expressive, rhythmic, evocative language. The result does not necessarily need to rhyme or follow a formal poetic structure.
+10. AVOID CLICHÉS: Avoid predictable expressions, generic inspirational language, and overused metaphors unless they are used in an original way.
+11. BE CREATIVE: Favor striking imagery, unexpected associations, beautiful contradictions, and imaginative descriptions that make ordinary ideas feel extraordinary.
+
+OUTPUT:
+Reply ONLY with valid raw JSON. No markdown, code fences, preamble, or trailing commentary.
+
+Return an array containing exactly \${n} objects, each with:
+- "result": The poetic rephrasing.
+- "note": The primary poetic device or imagery technique used (maximum 12 words).
+
+Required structure:
+[{"result":"...","note":"..."}, ...]`
+  },
+};
+
+// Live overrides — populated when user saves edits
+const PROMPT_OVERRIDES = {};
+
+// Build MODES object dynamically from DEFAULT_PROMPTS.
+// Single-pass substitution with a function replacer, so characters like $& or $1
+// in the user's text are inserted literally, and a "${n}" typed by the user is
+// never re-substituted.
+const MODES = {};
+for (const [key, def] of Object.entries(DEFAULT_PROMPTS)) {
+  MODES[key] = {
+    label: def.label,
+    prompt(word, n) {
+      const tpl = PROMPT_OVERRIDES[key] ?? def.template;
+      return tpl.replace(/\$\{(word|n)\}/g, (_, k) => (k === 'word' ? word : String(n)));
+    }
+  };
+}
+
+// ═══════════════════════════════════════════════════════
+//  SMALL HELPERS
+// ═══════════════════════════════════════════════════════
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Temporarily change a button's label; safe against rapid repeat clicks
+function flashButton(btn, text) {
+  const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+  btn.textContent = text;
+  btn.style.color = 'var(--accent)';
+  btn.style.borderColor = 'var(--accent)';
+  clearTimeout(btn._flashTimer);
+  btn._flashTimer = setTimeout(() => {
+    btn.textContent = orig;
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }, 1500);
+}
+
+function doCopy(btn, text) {
+  const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+  const done = () => {
+    btn.textContent = 'copied ✓';
+    btn.classList.add('copied');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('copied');
+    }, 2000);
+  };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  };
+  // navigator.clipboard only exists in secure contexts (https, localhost, file)
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  SETTINGS TABS
+// ═══════════════════════════════════════════════════════
+document.querySelectorAll('.s-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.s-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.s-pane').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+//  PROMPT EDITOR
+// ═══════════════════════════════════════════════════════
+
+// Populate the mode dropdown once on load
+(function buildPromptSelect() {
+  const sel = document.getElementById('promptModeSelect');
+  for (const [key, def] of Object.entries(DEFAULT_PROMPTS)) {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = def.label;
+    sel.appendChild(opt);
+  }
+})();
+
+function loadPromptEditor() {
+  const key   = document.getElementById('promptModeSelect').value;
+  const ta    = document.getElementById('promptTa');
+  const badge = document.getElementById('promptModifiedBadge');
+
+  ta.value = PROMPT_OVERRIDES[key] ?? DEFAULT_PROMPTS[key].template;
+  badge.classList.toggle('visible', !!PROMPT_OVERRIDES[key]);
+
+  document.getElementById('promptHint').innerHTML =
+    `Use <code>\${word}</code> for the user's input and <code>\${n}</code> for the result count. ` +
+    `The model must return a raw JSON array with <code>"result"</code> and <code>"note"</code> fields — keep that instruction.`;
+}
+
+function savePrompt(btn) {
+  const key = document.getElementById('promptModeSelect').value;
+  const val = document.getElementById('promptTa').value.trim();
+  if (!val) return;
+  if (!val.includes('${word}')) {
+    flashButton(btn, '✗ needs ${word}');
+    return;
+  }
+  PROMPT_OVERRIDES[key] = val;
+  document.getElementById('promptModifiedBadge').classList.add('visible');
+  flashButton(btn, '✓ Saved');
+}
+
+function resetPrompt() {
+  const key = document.getElementById('promptModeSelect').value;
+  delete PROMPT_OVERRIDES[key];
+  document.getElementById('promptTa').value = DEFAULT_PROMPTS[key].template;
+  document.getElementById('promptModifiedBadge').classList.remove('visible');
+}
+
+// Load the first mode on page open
+loadPromptEditor();
+
+// ═══════════════════════════════════════════════════════
+//  MODE SELECTION
+// ═══════════════════════════════════════════════════════
+let selectedMode = 'circumlocution';
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    selectedMode = btn.dataset.mode;
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+//  INPUT AUTO-RESIZE + ENTER KEY
+// ═══════════════════════════════════════════════════════
+const wordInput = document.getElementById('wordInput');
+wordInput.addEventListener('input', () => {
+  wordInput.style.height = 'auto';
+  wordInput.style.height = wordInput.scrollHeight + 'px';
+});
+wordInput.addEventListener('keydown', e => {
+  // isComposing: don't submit while an IME is still confirming characters
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    circumlocute();
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+//  API PROVIDER CHANGE
+// ═══════════════════════════════════════════════════════
+const PROVIDER_UI = {
+  claude: {
+    label: 'Claude',
+    keyLabel: 'API Key',
+    keyPh: 'sk-ant-…',
+    modelPh: 'e.g. claude-sonnet-5-5',
+    tok: 'Results are short, so the default is plenty. Raise it only if output gets cut off.',
+    note: 'Your key is sent only to api.anthropic.com, straight from this page. It is never saved.'
+  },
+  openai: {
+    label: 'OpenAI',
+    keyLabel: 'API Key',
+    keyPh: 'sk-…',
+    modelPh: 'e.g. gpt-4o',
+    tok: 'Results are short, so the default is plenty. Raise it only if output gets cut off.',
+    note: 'Your key is sent only to api.openai.com, straight from this page. It is never saved.'
+  },
+  openai_compat: {
+    label: 'OpenAI-Compatible',
+    keyLabel: 'API Key (optional)',
+    keyPh: 'Leave blank if your server needs none',
+    modelPh: 'e.g. llama3, mistral…',
+    tok: 'Reasoning models spend tokens thinking, so raise this if results are cut off.',
+    note: 'Opened in a browser, your server must allow CORS. For Ollama, start it with OLLAMA_ORIGINS=* (e.g. OLLAMA_ORIGINS=* ollama serve).'
+  },
+  lmstudio: {
+    label: 'LM Studio',
+    keyLabel: 'API Key (optional)',
+    keyPh: 'Usually not needed for LM Studio',
+    modelPh: '',
+    tok: 'Capped by the context length the model was loaded with in LM Studio. Reasoning models need more headroom.',
+    note: 'Opened in a browser, LM Studio must allow CORS: in its server settings turn on “Enable CORS”, then start the server.'
+  },
+  custom: {
+    label: 'Custom API',
+    keyLabel: 'API Key (optional)',
+    keyPh: 'Sent as a Bearer token if provided',
+    modelPh: 'model name',
+    tok: 'Substituted into {{max_tokens}} in your body template.',
+    note: 'Opened in a browser, the endpoint must allow CORS.'
+  }
+};
+
+let lmTimer = null;
+const settingsPanel = document.getElementById('settingsPanel');
+
+function onProviderChange() {
+  const p  = document.getElementById('apiProvider').value;
+  const ui = PROVIDER_UI[p];
+
+  document.getElementById('sActiveLabel').textContent = '· ' + ui.label;
+  document.getElementById('apiKeyLabel').textContent  = ui.keyLabel;
+  document.getElementById('apiKey').placeholder       = ui.keyPh;
+  document.getElementById('apiModel').placeholder     = ui.modelPh;
+  document.getElementById('maxTokNote').textContent   = ui.tok;
+  document.getElementById('providerNote').textContent = ui.note;
+  document.getElementById('lmStatus').textContent     = '';
+
+  const show = (id, on) => document.getElementById(id).style.display = on ? 'flex' : 'none';
+  show('fModel',         p !== 'lmstudio');
+  show('fBaseUrl',       p === 'openai_compat' || p === 'custom');
+  show('fCustomBody',    p === 'custom');
+  show('fCustomExtract', p === 'custom');
+  show('fLmStudio',      p === 'lmstudio');
+
+  document.getElementById('apiBaseUrl').placeholder =
+    p === 'custom' ? 'https://your-api.example.com/endpoint'
+    : 'http://127.0.0.1:11434/v1';
+
+  // Live connection monitoring only while LM Studio is selected
+  clearInterval(lmTimer);
+  lmTimer = null;
+  if (p === 'lmstudio') {
+    refreshLmModels();
+    lmTimer = setInterval(lmPollTick, 8000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  LM STUDIO — model detection + connection status
+// ═══════════════════════════════════════════════════════
+function lmBase() {
+  // normalise to http://host:port (no trailing /v1)
+  return document.getElementById('lmUrl').value.trim()
+    .replace(/\/+$/, '').replace(/\/v1$/, '');
+}
+
+function setLmDot(state, msg) {
+  const dot = document.getElementById('lmDot');
+  dot.className = 'status-dot ' + state;
+  dot.title = msg;
+  document.getElementById('lmStatus').textContent = msg;
+}
+
+async function lmFetch(path) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 4000);
+  try {
+    const r = await fetch(lmBase() + path, { signal: ctrl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+let lmBusy = false;
+async function refreshLmModels() {
+  if (lmBusy) return;
+  lmBusy = true;
+  const sel  = document.getElementById('lmModel');
+  const prev = sel.value;
+  if (!prev) setLmDot('checking', 'Contacting LM Studio…');
+
+  try {
+    let ids;
+    try {
+      // LM Studio's native endpoint reports load state
+      const d = await lmFetch('/api/v0/models');
+      ids = d.data
+        .filter(m => m.state === 'loaded' && m.type !== 'embeddings')
+        .map(m => m.id);
+    } catch {
+      // fallback: standard OpenAI-style listing
+      const d = await lmFetch('/v1/models');
+      ids = d.data.map(m => m.id).filter(id => !/embed/i.test(id));
+    }
+
+    sel.innerHTML = '';
+    if (!ids.length) {
+      sel.innerHTML = '<option value="">(no model loaded)</option>';
+      setLmDot('bad', 'Connected to LM Studio, but no model is loaded.');
+      return;
+    }
+    ids.forEach(id => {
+      const o = document.createElement('option');
+      o.value = o.textContent = id;
+      sel.appendChild(o);
+    });
+    if (ids.includes(prev)) sel.value = prev;
+    setLmDot('ok', `Connected. ${ids.length} model${ids.length > 1 ? 's' : ''} loaded.`);
+  } catch (err) {
+    sel.innerHTML = '<option value="">(not connected)</option>';
+    setLmDot('bad', 'Cannot reach LM Studio (' +
+      (err.name === 'AbortError' ? 'timed out' : err.message) +
+      '). Is the server running, and is “Enable CORS” turned on in its server settings?');
+  } finally {
+    lmBusy = false;
+  }
+}
+
+// Poll only while it is useful: tab visible and settings panel open
+function lmPollTick() {
+  if (document.hidden || !settingsPanel.open) return;
+  if (document.getElementById('apiProvider').value !== 'lmstudio') return;
+  refreshLmModels();
+}
+settingsPanel.addEventListener('toggle', () => {
+  if (settingsPanel.open && document.getElementById('apiProvider').value === 'lmstudio') refreshLmModels();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && settingsPanel.open && document.getElementById('apiProvider').value === 'lmstudio') refreshLmModels();
+});
+
+// ═══════════════════════════════════════════════════════
+//  API CALL — returns { text, truncated }
+// ═══════════════════════════════════════════════════════
+function getPath(obj, path) {
+  return path.split('.').reduce((a,k) => a == null ? undefined : a[isNaN(k)?k:+k], obj);
+}
+
+function networkErrorMessage(url, label, err) {
+  let host = url;
+  try { host = new URL(url).origin; } catch (e) {}
+  return `Could not reach ${label} at ${host}. ` +
+    `Check that the server is running and the address is correct. ` +
+    `When this page is opened in a browser (rather than an editor preview) the usual cause is CORS: ` +
+    `enable CORS on your local server (LM Studio: “Enable CORS”; Ollama: OLLAMA_ORIGINS=*). ` +
+    `Safari may also block plain http servers from an https page. (${err.message})`;
+}
+
+// POST JSON and return parsed JSON, with readable errors for network problems,
+// non-2xx statuses, and non-JSON bodies (e.g. an HTML error page from a proxy).
+async function postJson(url, headers, body, label) {
+  let res;
+  try {
+    res = await fetch(url, { method: 'POST', headers, body });
+  } catch (err) {
+    throw new Error(networkErrorMessage(url, label, err));
+  }
+  const rawBody = await res.text();
+  let data = null;
+  try { data = JSON.parse(rawBody); } catch (e) {}
+
+  if (!res.ok) {
+    const apiMsg = data && (
+      (data.error && (data.error.message || (typeof data.error === 'string' ? data.error : JSON.stringify(data.error)))) ||
+      data.message
+    );
+    const fallback = rawBody.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    throw new Error(`${label} returned HTTP ${res.status}${(apiMsg || fallback) ? ': ' + (apiMsg || fallback) : ''}`);
+  }
+  if (data === null) {
+    throw new Error(`${label} returned a response that is not JSON: ${rawBody.slice(0, 200)}`);
+  }
+  if (data.error) {
+    throw new Error(`${label}: ` + (data.error.message || JSON.stringify(data.error)));
+  }
+  return data;
+}
+
+function needBase(base, label) {
+  if (!base) throw new Error(`${label} needs a Base URL. Enter it in Settings → API.`);
+}
+
+async function callApi(prompt) {
+  const p      = document.getElementById('apiProvider').value;
+  const key    = document.getElementById('apiKey').value.trim();
+  const model  = document.getElementById('apiModel').value.trim();
+  const base   = document.getElementById('apiBaseUrl').value.trim().replace(/\/+$/, '');
+  const maxTok = parseInt(document.getElementById('maxTokens').value, 10) || 8000;
+
+  if (p === 'claude') {
+    if (!key) throw new Error('No API key set. Enter your Anthropic API key in Settings → API.');
+    const d = await postJson('https://api.anthropic.com/v1/messages', {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      // Required by Anthropic for calls made directly from a browser (CORS)
+      'anthropic-dangerous-direct-browser-access': 'true'
+    }, JSON.stringify({
+      model: model || 'claude-sonnet-5-5',
+      max_tokens: maxTok,
+      messages: [{ role: 'user', content: prompt }]
+    }), 'Claude API');
+    const text = (Array.isArray(d.content) ? d.content : []).map(c => c.text || '').join('');
+    return { text, truncated: d.stop_reason === 'max_tokens' };
+
+  } else if (p === 'openai' || p === 'openai_compat' || p === 'lmstudio') {
+    let mdl, url, label;
+    if (p === 'lmstudio') {
+      label = 'LM Studio';
+      mdl = document.getElementById('lmModel').value;
+      if (!mdl) throw new Error('No LM Studio model selected. Load one in LM Studio and click Refresh.');
+      url = lmBase() + '/v1/chat/completions';
+    } else if (p === 'openai') {
+      label = 'OpenAI';
+      if (!key) throw new Error('No API key set. Enter your OpenAI API key in Settings → API.');
+      mdl = model || 'gpt-4o';
+      url = 'https://api.openai.com/v1/chat/completions';
+    } else {
+      label = 'OpenAI-compatible server';
+      needBase(base, label);
+      mdl = model;
+      url = base + '/chat/completions';
+    }
+    const hdrs = { 'Content-Type': 'application/json' };
+    if (key) hdrs['Authorization'] = 'Bearer ' + key;
+    const d = await postJson(url, hdrs, JSON.stringify({
+      model: mdl, max_tokens: maxTok,
+      messages: [{ role: 'user', content: prompt }]
+    }), label);
+    const text = d.choices?.[0]?.message?.content || '';
+    return { text, truncated: d.choices?.[0]?.finish_reason === 'length' };
+
+  } else {
+    needBase(base, 'Custom API');
+    const tpl   = document.getElementById('customBodyTemplate').value.trim();
+    const xPath = document.getElementById('customExtractPath').value.trim() || 'choices.0.message.content';
+    const hdrs  = { 'Content-Type': 'application/json' };
+    if (key) hdrs['Authorization'] = 'Bearer ' + key;
+    const body  = tpl
+      ? tpl.replace(/\{\{prompt\}\}/g, () => JSON.stringify(prompt).slice(1, -1))
+           .replace(/\{\{max_tokens\}\}/g, () => String(maxTok))
+      : JSON.stringify({ model: model || 'default', max_tokens: maxTok,
+          messages: [{ role: 'user', content: prompt }] });
+    const d    = await postJson(base, hdrs, body, 'Custom API');
+    const text = getPath(d, xPath);
+    if (!text) throw new Error(`Could not extract "${xPath}" from response.`);
+    return { text, truncated: getPath(d, 'choices.0.finish_reason') === 'length' || d.stop_reason === 'max_tokens' };
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  RESPONSE PARSING
+//  Tolerates code fences, <think> blocks, prose around the JSON,
+//  and objects like {"results":[...]}. Keeps only items with a text "result".
+// ═══════════════════════════════════════════════════════
+function parseResults(raw) {
+  let s = raw.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+
+  const candidates = [s];
+  const a = s.indexOf('['), b = s.lastIndexOf(']');
+  if (a !== -1 && b > a) candidates.push(s.slice(a, b + 1));
+  const o = s.indexOf('{'), c = s.lastIndexOf('}');
+  if (o !== -1 && c > o) candidates.push(s.slice(o, c + 1));
+
+  let lastErr = null;
+  for (const cand of candidates) {
+    try {
+      let v = JSON.parse(cand);
+      if (v && !Array.isArray(v) && typeof v === 'object') {
+        v = Object.values(v).find(Array.isArray) || [v];
+      }
+      if (!Array.isArray(v)) continue;
+      const items = v
+        .filter(x => x && typeof x.result === 'string' && x.result.trim())
+        .map(x => ({ result: x.result.trim(), note: typeof x.note === 'string' ? x.note.trim() : '' }));
+      if (items.length) return { items, clean: s };
+    } catch (e) { lastErr = e; }
+  }
+  const err = new Error(lastErr ? lastErr.message : 'No items with a "result" field were found in the response.');
+  err.clean = s;
+  throw err;
+}
+
+function parseErrorHtml(err, truncated) {
+  const clean = err.clean || '';
+  const lines = [];
+  if (truncated) {
+    lines.push('<strong>The response was cut off</strong> because it hit the Max tokens limit. Raise “Max tokens per request” in Settings → API and try again.');
+  }
+  lines.push(`<strong>Could not read the model's reply:</strong> ${escHtml(err.message)}`);
+  const pos = (err.message.match(/position (\d+)/) || [])[1];
+  const p   = pos ? parseInt(pos, 10) : null;
+  if (p !== null && p <= clean.length) {
+    lines.push('<strong>Around position ' + p + ':</strong>');
+    lines.push(`<span style="opacity:.6">…${escHtml(clean.slice(Math.max(0, p - 80), p))}</span>`
+             + `<span style="font-weight:bold">▶${escHtml(clean.slice(p, p + 40))}</span>`);
+  }
+  lines.push('<strong>Raw (first 600 chars):</strong>');
+  lines.push(`<span style="opacity:.8;font-size:11px;word-break:break-all">${escHtml(clean.slice(0, 600))}${clean.length > 600 ? '…' : ''}</span>`);
+  return lines.join('<br>');
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAIN
+// ═══════════════════════════════════════════════════════
+async function circumlocute() {
+  const btn = document.getElementById('goBtn');
+  if (btn.disabled) return;              // already running (e.g. Enter pressed twice)
+
+  const input = wordInput.value.trim();
+  if (!input) return;
+
+  const spinner = document.getElementById('spinner');
+  const hint    = document.getElementById('hintText');
+  const results = document.getElementById('results');
+
+  btn.disabled = true;
+  spinner.classList.add('visible');
+  hint.textContent = 'Consulting the thesaurus of indirection…';
+  results.innerHTML = '';
+
+  const mode = MODES[selectedMode];
+  const n    = 3; // fixed at 3 — always fetches 3 text results
+
+  try {
+    const { text: raw, truncated } = await callApi(mode.prompt(input, n));
+    if (!raw || !raw.trim()) {
+      throw new Error(truncated
+        ? 'The model used its whole token budget before answering. Raise “Max tokens per request” in Settings → API.'
+        : 'Empty response from API.');
+    }
+
+    let items;
+    try {
+      ({ items } = parseResults(raw));
+    } catch (err) {
+      results.innerHTML = `<div class="error-msg">${parseErrorHtml(err, truncated)}</div>`;
+      hint.textContent = 'Could not read the reply — see details above.';
+      return;
+    }
+
+    items.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      card.style.setProperty('--i', i);
+
+      const meta = document.createElement('div');
+      meta.className = 'result-meta';
+      meta.innerHTML = `<span class="result-original">"${escHtml(input)}"</span><span class="result-style">${escHtml(mode.label)} ${i+1}</span>`;
+
+      const txt = document.createElement('div');
+      txt.className = 'result-text';
+      txt.textContent = item.result;
+
+      const cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'copy-btn copy-btn-abs';
+      cp.textContent = 'copy';
+      cp.addEventListener('click', () => doCopy(cp, item.result));
+
+      card.appendChild(meta);
+      card.appendChild(txt);
+      if (item.note) {
+        const note = document.createElement('div');
+        note.className = 'result-note';
+        note.textContent = '— ' + item.note;
+        card.appendChild(note);
+      }
+      card.appendChild(cp);
+      results.appendChild(card);
+    });
+
+    hint.textContent = items.length < n
+      ? `Only ${items.length} of ${n} versions came back. Press the button again for more.`
+      : 'Direct speech is the enemy of style.';
+
+  } catch (err) {
+    results.innerHTML = `<div class="error-msg"><strong>Obstruction encountered:</strong><br>${escHtml(err.message)}</div>`;
+    hint.textContent = 'Something went wrong. Try again.';
+  } finally {
+    btn.disabled = false;
+    spinner.classList.remove('visible');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  APPEARANCE — palettes + backgrounds
+// ═══════════════════════════════════════════════════════
+const PALETTES = [
+  // Dark
+  { n:'Red and black',          dark:true,  paper:'#0d0d0d', ink:'#f2f2f2', muted:'#8d8d8d', accent:'#ff2d2d', fade:'#2e2e2e', aged:'#1a1a1a' },
+  { n:'Midnight and violet',    dark:true,  paper:'#151020', ink:'#f0eaff', muted:'#9b8eaf', accent:'#a855f7', fade:'#382b4a', aged:'#211832' },
+  { n:'Amber on black',         dark:true,  paper:'#17130b', ink:'#f8edcf', muted:'#aa9870', accent:'#f5a623', fade:'#49391e', aged:'#282012' },
+  { n:'Emerald and ink',        dark:true,  paper:'#101c19', ink:'#e2f3e9', muted:'#86a897', accent:'#34d399', fade:'#29483c', aged:'#172a23' },
+  { n:'Lavender and charcoal',  dark:true,  paper:'#1b1924', ink:'#f0edf8', muted:'#a09aaf', accent:'#b69aff', fade:'#393346', aged:'#252230' },
+  { n:'Gold and midnight',      dark:true,  paper:'#11151e', ink:'#f3eee1', muted:'#a39b89', accent:'#d6ae52', fade:'#41404a', aged:'#20232b' },
+  { n:'Electric lime',          dark:true,  paper:'#151912', ink:'#eff6e8', muted:'#9ca88b', accent:'#b5ed36', fade:'#38432b', aged:'#20291b' },
+  { n:'Copper and slate',       dark:true,  paper:'#191a1b', ink:'#eee9e2', muted:'#9b938a', accent:'#d18451', fade:'#44352c', aged:'#252322' },
+  { n:'Hot pink on black',      dark:true,  paper:'#180f18', ink:'#f9eaf5', muted:'#ad8ca3', accent:'#ff3ca6', fade:'#48223d', aged:'#261525' },
+  { n:'Glacier and navy',       dark:true,  paper:'#101d2a', ink:'#e8f5ff', muted:'#8ca8ba', accent:'#67c8ef', fade:'#2b4355', aged:'#182b3b' },
+  { n:'Burnt orange and night', dark:true,  paper:'#1b1511', ink:'#f4e8dc', muted:'#a8917e', accent:'#ff783e', fade:'#493125', aged:'#292018' },
+
+  // Light
+  { n:'Indigo and frost',       dark:false, paper:'#eff0fa', ink:'#1b2040', muted:'#656d91', accent:'#4b56bd', fade:'#bdc3df', aged:'#dfe1f0' },
+  { n:'Rose and espresso',      dark:false, paper:'#f6eeeb', ink:'#30201e', muted:'#806963', accent:'#bd5969', fade:'#d9b9b7', aged:'#eadbd5' },
+  { n:'Terracotta and cream',   dark:false, paper:'#f5eee6', ink:'#30221b', muted:'#897064', accent:'#c45d3b', fade:'#d5b8a5', aged:'#e9ddd0' },
+  { n:'Dusty rose and ink',     dark:false, paper:'#f3edef', ink:'#30212a', muted:'#826d79', accent:'#a94d72', fade:'#d2bbc7', aged:'#e7dce2' },
+  { n:'Desert and rust',        dark:false, paper:'#f4eadb', ink:'#35271d', muted:'#8b735c', accent:'#b65d32', fade:'#d3b99c', aged:'#e8d9c2' },
+  { n:'Mulberry and cream',     dark:false, paper:'#f4edf0', ink:'#2b1825', muted:'#826577', accent:'#913c70', fade:'#d2bacb', aged:'#e8dce3' },
+  { n:'Coral and sand',         dark:false, paper:'#faf1e8', ink:'#35251f', muted:'#96786c', accent:'#ef705c', fade:'#dfc0ad', aged:'#efe0d2' },
+  { n:'Moss and parchment',     dark:false, paper:'#eeeee3', ink:'#252a1e', muted:'#747a61', accent:'#65734a', fade:'#c2c5aa', aged:'#dedfce' },
+  { n:'Olive and parchment',    dark:false, paper:'#f3f0df', ink:'#292d1c', muted:'#77765d', accent:'#697c32', fade:'#c7c5a7', aged:'#e5e1c9' },
+  { n:'Mint and charcoal',      dark:false, paper:'#edf5f0', ink:'#182921', muted:'#627b6c', accent:'#23865c', fade:'#b5cfc0', aged:'#dce9df' },
+  { n:'Ocean and ivory',        dark:false, paper:'#f0f4f1', ink:'#172c30', muted:'#617a7b', accent:'#187b83', fade:'#b6ccca', aged:'#dce8e4' },
+  { n:'Arctic blue',            dark:false, paper:'#edf6fa', ink:'#142b3a', muted:'#607e90', accent:'#368bb8', fade:'#b7d2df', aged:'#dcebf1' },
+  { n:'Lemon and graphite',     dark:false, paper:'#f7f6e9', ink:'#24251e', muted:'#777767', accent:'#c4a817', fade:'#d1d0ad', aged:'#eae8d0' },
+  { n:'Monochrome silver',      dark:false, paper:'#eeeeef', ink:'#202124', muted:'#696b70', accent:'#555b66', fade:'#bfc1c6', aged:'#dedfe2' }
+];
+const BG_STYLES = { flat:'Flat', dots:'Dot grid', grid:'Grid lines', diag:'Diagonal hatch', scan:'Scanlines' };
+const THEME_KEY = 'circumlocutor_theme';
+
+let theme = { p:0, b:'flat' };   // palette 0 = Red and black (matches the CSS :root defaults)
+try {
+  const saved = JSON.parse(localStorage.getItem(THEME_KEY));
+  if (saved && PALETTES[saved.p] && BG_STYLES[saved.b]) theme = saved;
+} catch (e) {}
+
+const hexRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+
+function bgPatternCss(kind, rgb) {
+  const c = `rgb(${rgb})`;
+  const tiles = {
+    dots: ['24','24',`<circle cx='2' cy='2' r='1' fill='${c}' fill-opacity='.2'/>`],
+    grid: ['24','24',`<path d='M24 0H0V24' fill='none' stroke='${c}' stroke-opacity='.1'/>`],
+    diag: ['10','10',`<path d='M0 10L10 0M-1 1L1 -1M9 11L11 9' stroke='${c}' stroke-opacity='.1'/>`],
+    scan: ['4','4',`<rect width='4' height='1' fill='${c}' fill-opacity='.08'/>`]
+  };
+  const t = tiles[kind];
+  if (!t) return 'none';
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${t[0]}' height='${t[1]}'>${t[2]}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function applyTheme() {
+  const p = PALETTES[theme.p];
+  const r = document.documentElement.style;
+  r.setProperty('--paper',  p.paper);
+  r.setProperty('--ink',    p.ink);
+  r.setProperty('--muted',  p.muted);
+  r.setProperty('--accent', p.accent);
+  r.setProperty('--fade',   p.fade);
+  r.setProperty('--aged',   p.aged);
+  r.setProperty('--ink-rgb',    hexRgb(p.ink));
+  r.setProperty('--muted-rgb',  hexRgb(p.muted));
+  r.setProperty('--accent-rgb', hexRgb(p.accent));
+  r.setProperty('--aged-rgb',   hexRgb(p.aged));
+  r.setProperty('--card-rgb',   p.dark ? hexRgb(p.aged) : '255,255,255');
+  r.colorScheme = p.dark ? 'dark' : 'light';
+  document.getElementById('bgPattern').style.backgroundImage = bgPatternCss(theme.b, hexRgb(p.ink));
+
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', p.paper);
+
+  document.querySelectorAll('.pal-tile').forEach((el,i) => {
+    el.classList.toggle('active', i === theme.p);
+    el.setAttribute('aria-pressed', String(i === theme.p));
+  });
+  document.querySelectorAll('#bgBtns .s-btn').forEach(el => {
+    el.classList.toggle('active', el.dataset.bg === theme.b);
+    el.setAttribute('aria-pressed', String(el.dataset.bg === theme.b));
+  });
+  try { localStorage.setItem(THEME_KEY, JSON.stringify(theme)); } catch (e) {}
+}
+
+(function buildAppearance() {
+  const grid = document.getElementById('palGrid');
+  PALETTES.forEach((p,i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pal-tile';
+    b.title = p.n;
+    b.innerHTML =
+      `<span class="pal-swatch">` +
+      `<span style="background:${p.paper}"></span><span style="background:${p.aged}"></span>` +
+      `<span style="background:${p.accent}"></span><span style="background:${p.ink}"></span></span>` +
+      `<span class="pal-name">${p.n}</span>`;
+    b.addEventListener('click', () => { theme.p = i; applyTheme(); });
+    grid.appendChild(b);
+  });
+  const row = document.getElementById('bgBtns');
+  Object.entries(BG_STYLES).forEach(([k,n]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 's-btn';
+    b.dataset.bg = k;
+    b.textContent = n;
+    b.addEventListener('click', () => { theme.b = k; applyTheme(); });
+    row.appendChild(b);
+  });
+})();
+applyTheme();
+
+// Initialise provider-specific labels, placeholders and notes
+onProviderChange();
+</script>
+</body>
+</html>
